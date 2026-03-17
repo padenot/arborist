@@ -1,0 +1,40 @@
+# arborist
+
+Tend to (firefox) trees, help manage agents working on Firefox and related
+projects. Written in rust.
+
+Can manage `n` firefox repository checkout. listed in a config file. On this
+computer they are in: ~/src/trees/
+
+Can find in which tree is a certain bug being worked on:
+- jj log --ignore-working-copy on multiple trees, match by bug number of phab
+  revision
+
+Can check status of bugs on bugzilla, can check needinfo / alert queues on
+bugzilla ("Requests for You") on bugzilla website.
+
+Scan phabricator w/ API token: find what needs to be finished, land, etc. Can
+pull + rebase from phabricator (including patch stacks)
+
+Can find tasks on github for a user.
+
+Can mark a tree as being in use (e.g. by a claude code or codex agent -- they
+can grab a free tree)
+
+Can start working on a bug:
+- find a free tree
+- pull origin: jj git fetch && jj rebase --skip-emptied -r 'mutable() & mine()' -d main@origin
+- jj new main
+- work work work
+- jj commit -m"Bug xxxxx - Fix a bug. r?reviewer"
+- jj commit -m"Bug xxxxx - Tests. r?reviewer"
+- Never stack branch on branch, except if dependant
+
+Can re-start working on a bug:
+- Find which tree
+- find if we can use worktree (jj worktree)
+- If in use, error out (or maybe we can check out the branch on a different
+  tree?)
+- jj new asdasd (changeid of the bug)
+- work work work (e.g. address review comments using MCP and such)
+- jj squash -t changeid (to fold into correct commit)
